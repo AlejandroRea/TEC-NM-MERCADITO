@@ -34,6 +34,8 @@ async function ensureDatabaseReady() {
 
     let seedSql = fs.readFileSync(seedPath, 'utf8')
       .replace(/USE `tecnm_store`;/gi, '')
+      .replace(/SET FOREIGN_KEY_CHECKS\s*=\s*[01];/gi, '')
+      .replace(/TRUNCATE TABLE `[^`]+`;/gi, '')
       .replace(
         /'\$2a\$10\$1yK94hZ2lB98gD\.Fw\/ZtB\.Wk2t8xPzMqmH5I3Yx0dKq9r5Rj5kXqC'/g,
         `'${adminHash}'`
