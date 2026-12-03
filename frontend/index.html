@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECNM STORE | Tienda Virtual Institucional • Ofertas desde $5.00 MXN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="has-bottom-ad">
+
+  <!-- Banda Promocional Estilo AliExpress -->
+  <div class="ali-promo-strip">
+    <div class="ali-promo-strip-inner">
+      <span>🔥 <strong>OFERTA RELÁMPAGO:</strong> Todo el catálogo institucional a <strong>$5.00 MXN</strong></span>
+      <span class="strip-divider">|</span>
+      <span>🎁 <strong>COMBO TECNM:</strong> Lleva 2+ artículos y ahorra <strong>-$1.00 MXN</strong> por cada extra</span>
+      <span class="strip-divider">|</span>
+      <span>🎟️ Cupón: <button class="coupon-chip" onclick="applyQuickCoupon('TECNM1'); openCartDrawer();">TECNM1</button> (-$1.00 extra)</span>
+    </div>
+  </div>
+
+  <!-- Topbar Institucional -->
+  <div class="topbar">
+    <div class="topbar-content">
+      <div>
+        <span class="topbar-badge">OFICIAL</span>
+        <span>Tecnológico Nacional de México • Tienda de Productos Promocionales</span>
+      </div>
+      <div class="topbar-links">
+        <a href="#flashDeals">Ofertas Flash</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#informacion">Acerca de</a>
+        <a href="admin.html">Portal Administrativo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado Principal y Buscador -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo/tecnm-logo.svg" alt="TecNM Store Logo">
+      </a>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar sudaderas, termos, mochilas, carreras...">
+      </div>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartOpenBtn">
+          <span>🛒 Carrito</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Navegación por Carreras -->
+  <nav class="career-navbar">
+    <div class="career-nav-container" id="careerNavContainer">
+      <!-- Carreras cargadas dinámicamente -->
+    </div>
+  </nav>
+
+  <!-- Banner Promocional + Tarjeta de Bienvenida/Cupones -->
+  <div class="hero-banner ali-hero-layout">
+    <div class="hero-main-col">
+      <img class="hero-img" src="assets/banners/banner-principal.svg" alt="Colección Oficial TecNM 2026">
+    </div>
+    <aside class="hero-promo-card">
+      <div class="hero-promo-badge">⚡ CHOICE TECNM</div>
+      <h3>Bono de Bienvenida</h3>
+      <p>Todos los artículos promocionales rebajados a <strong>$5.00 MXN</strong> (precio regular $15-$22).</p>
+      <div class="promo-coupon-box">
+        <div>
+          <small>CUPÓN ACTIVO (2+ ART.)</small>
+          <strong>TECNM1</strong>
+        </div>
+        <button onclick="applyQuickCoupon('TECNM1'); openCartDrawer();">Usar</button>
+      </div>
+      <ul class="promo-perks">
+        <li>✔ Envío gratis en campus</li>
+        <li>✔ Pago seguro Visa / MC / Débito / OXXO</li>
+        <li>✔ Confirmación automática Mercado Pago</li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Sección de Ofertas Relámpago (Flash Deals) -->
+  <section class="main-container flash-section" id="flashDeals">
+    <div class="flash-header">
+      <div class="flash-title-wrap">
+        <span class="flash-bolt">⚡</span>
+        <h2>Ofertas Relámpago</h2>
+        <span class="flash-sub">Descuentos hasta -77% • $5.00 MXN</span>
+      </div>
+      <div class="flash-timer-wrap">
+        <span>Termina en:</span>
+        <div class="flash-countdown" id="flashCountdown"><span>02</span>:<span>47</span>:<span>35</span></div>
+      </div>
+    </div>
+    <div class="flash-grid" id="flashDealsGrid">
+      <!-- Flash deals inyectados por app.js -->
+    </div>
+  </section>
+
+  <!-- Contenedor Principal del Catálogo -->
+  <main class="main-container" id="catalogo">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Catálogo Oficial de Productos</h2>
+        <span id="productCount" style="font-size: 0.9rem; color: #64748B;">Cargando colección...</span>
+      </div>
+    </div>
+
+    <!-- Filtros de Categoría -->
+    <div class="category-filter" id="categoryFilters">
+      <!-- Botones de categoría cargados dinámicamente -->
+    </div>
+
+    <!-- Grid de 30 Productos -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Productos inyectados dinámicamente -->
+    </div>
+  </main>
+
+  <!-- Sección de Información Institucional -->
+  <section class="main-container" id="informacion" style="margin-top: 60px;">
+    <div style="background: white; border-radius: 16px; padding: 35px; border: 1px solid var(--tecnm-border); box-shadow: var(--tecnm-shadow-sm);">
+      <h3 style="color: var(--tecnm-blue); font-size: 1.4rem; margin-bottom: 12px; font-weight: 800;">
+        Orgullo e Identidad Tecnológica
+      </h3>
+      <p style="color: var(--tecnm-text-muted); font-size: 0.95rem; margin-bottom: 20px;">
+        La tienda virtual oficial <strong>TECNM STORE</strong> promueve el sentido de pertenencia entre la comunidad estudiantil, docente y egresados de las ingenierías del Tecnológico Nacional de México. Todos los artículos cuentan con estándares de alta calidad y diseños conmemorativos exclusivos.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+        <div style="padding: 15px; background: #F8FAFC; border-radius: 10px; border-left: 4px solid var(--tecnm-cyan);">
+          <strong style="color: var(--tecnm-blue);">🔒 Pagos Protegidos</strong>
+          <p style="font-size: 0.82rem; color: #64748B; margin-top: 4px;">Integración directa con Mercado Pago Checkout Pro (Orders API) desde $5.00 MXN.</p>
+        </div>
+        <div style="padding: 15px; background: #F8FAFC; border-radius: 10px; border-left: 4px solid var(--tecnm-success);">
+          <strong style="color: var(--tecnm-blue);">🎓 5 Ingenierías</strong>
+          <p style="font-size: 0.82rem; color: #64748B; margin-top: 4px;">Artículos personalizados para Informática, ISC, Agrícola, Industrial y Gestión.</p>
+        </div>
+        <div style="padding: 15px; background: #F8FAFC; border-radius: 10px; border-left: 4px solid var(--tecnm-gold);">
+          <strong style="color: var(--tecnm-blue);">⚡ Transacciones Validadas</strong>
+          <p style="font-size: 0.82rem; color: #64748B; margin-top: 4px;">Precios y promociones auditados en servidor con Webhooks y firmas de autenticidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Institucional -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4 style="color: white; font-weight: 800;">TECNM STORE</h4>
+        <p>Plataforma de comercio electrónico institucional desarrollada con arquitectura modular en Node.js, Express, MySQL y pasarela de pago Mercado Pago Checkout Pro.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: var(--tecnm-cyan-light);">Tecnológico Nacional de México © 2026</p>
+      </div>
+      <div class="footer-col">
+        <h4>Carreras Participantes</h4>
+        <ul>
+          <li><a href="#catalogo" onclick="filterByCareer(1)">Ingeniería Informática</a></li>
+          <li><a href="#catalogo" onclick="filterByCareer(2)">Ing. Sistemas Computacionales</a></li>
+          <li><a href="#catalogo" onclick="filterByCareer(3)">Ing. Innovación Agrícola Sustentable</a></li>
+          <li><a href="#catalogo" onclick="filterByCareer(4)">Ingeniería Industrial</a></li>
+          <li><a href="#catalogo" onclick="filterByCareer(5)">Ing. en Gestión Empresarial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces de Interés</h4>
+        <ul>
+          <li><a href="admin.html">Acceso a Administración</a></li>
+          <li><a href="https://www.mercadopago.com.mx/developers/es/docs/checkout-pro-orders/overview" target="_blank" rel="noopener">Mercado Pago Orders API</a></li>
+          <li><a href="https://www.tecnm.mx" target="_blank" rel="noopener">Portal Central TecNM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      TECNM STORE • Precio especial institucional: $5.00 MXN • Promociones activas en combos y cupón TECNM1
+    </div>
+  </footer>
+
+  <!-- Barra Inferior de Anuncios Aleatorios -->
+  <div class="bottom-ad-bar" id="bottomAdBar">
+    <div class="bottom-ad-inner">
+      <div class="ad-left">
+        <span class="ad-badge" id="adBadgeTag">ANUNCIO</span>
+        <span class="ad-icon" id="adIcon">💻</span>
+        <div class="ad-copy">
+          <strong id="adBrand">Tienda Patrocinada</strong>
+          <span id="adText">Cargando recomendación...</span>
+        </div>
+      </div>
+      <div class="ad-actions">
+        <a id="adCtaLink" href="#" target="_blank" rel="noopener sponsored" class="ad-cta-btn">Ver oferta ↗</a>
+        <button class="ad-next-btn" onclick="nextRandomAd()" title="Siguiente anuncio">↻</button>
+        <button class="ad-close-btn" onclick="closeBottomAdBar()" title="Cerrar barra de anuncios">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Detalle de Producto -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <div class="modal-img-col">
+        <img id="modalImg" src="" alt="Producto">
+      </div>
+      <div class="modal-info-col">
+        <span class="modal-career" id="modalCareer">Carrera</span>
+        <h2 class="modal-title" id="modalTitle">Título de Producto</h2>
+        <div class="modal-price-box">
+          <span class="modal-price" id="modalPrice">$5.00 MXN</span>
+          <span id="modalOldPrice" style="text-decoration:line-through;color:#64748B;font-size:0.9rem;">$18.00 MXN</span>
+          <span class="modal-price-note">(Oferta Flash TecNM)</span>
+        </div>
+        <p class="modal-desc" id="modalDesc">Descripción completa...</p>
+
+        <!-- Selección de Talla (si corresponde) -->
+        <div class="form-group" id="sizeGroup" style="display: none;">
+          <label>Selecciona tu Talla:</label>
+          <div class="size-selector">
+            <div class="size-option" data-size="CH" onclick="selectModalSize('CH')">CH</div>
+            <div class="size-option selected" data-size="M" onclick="selectModalSize('M')">M</div>
+            <div class="size-option" data-size="G" onclick="selectModalSize('G')">G</div>
+            <div class="size-option" data-size="XL" onclick="selectModalSize('XL')">XL</div>
+          </div>
+        </div>
+
+        <!-- Cantidad -->
+        <div class="form-group">
+          <label>Cantidad (lleva 2+ y ahorra -$1.00 c/u):</label>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeModalQty(-1)">-</button>
+            <span class="qty-display" id="modalQty">1</span>
+            <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+          </div>
+        </div>
+
+        <button class="btn-primary ali-buy-btn" style="margin-top: 15px; padding: 14px;" onclick="addModalProductToCart()">
+          🛒 Agregar al Carrito de Compras
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Lateral del Carrito -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>Tu Carrito de Compras</h3>
+      <button class="close-drawer-btn" id="closeDrawerBtn">&times;</button>
+    </div>
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Items agregados -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="Cupón (ej. TECNM1)">
+        <button type="button" onclick="applyPromoCoupon()">Aplicar</button>
+      </div>
+      <div id="couponFeedback" style="font-size:0.75rem;margin-bottom:8px;"></div>
+
+      <div class="cart-subtotal-row">
+        <span>Subtotal:</span>
+        <span id="cartSubtotalDisplay">$0.00 MXN</span>
+      </div>
+      <div class="cart-discount-row" id="cartDiscountRow" style="display:none;">
+        <span>🎁 Ahorro Promoción:</span>
+        <span id="cartDiscountDisplay">-$0.00 MXN</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Total a Pagar:</span>
+        <span id="cartTotalDisplay">$0.00 MXN</span>
+      </div>
+      <button class="btn-checkout" id="btnOpenCheckout">
+        💳 Proceder al Pago Seguro
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal de Formulario del Comprador (Checkout Pro) -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box checkout-modal">
+      <button class="modal-close" id="checkoutModalCloseBtn">&times;</button>
+      <h2>Datos para tu Pedido</h2>
+      <p>Ingresa la información del comprador para generar el cobro real en Mercado Pago:</p>
+
+      <div id="checkoutSummaryBox" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:0.85rem;"></div>
+
+      <form class="checkout-form" id="checkoutForm">
+        <div class="form-row">
+          <input type="text" id="clientName" placeholder="Nombre(s) *" required>
+          <input type="text" id="clientLastName" placeholder="Apellidos *" required>
+        </div>
+        <input type="email" id="clientEmail" placeholder="Correo electrónico del comprador (distinto al vendedor) *" required>
+        <input type="tel" id="clientPhone" placeholder="Teléfono celular">
+        <input type="text" id="clientAddress" placeholder="Dirección de entrega (calle, número, colonia)">
+        <div class="form-row">
+          <input type="text" id="clientCity" placeholder="Ciudad">
+          <input type="text" id="clientState" placeholder="Estado">
+          <input type="text" id="clientZip" placeholder="C.P.">
+        </div>
+
+        <div style="background: #FEF3C7; border-left: 4px solid #F59E0B; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.78rem; color: #78350F;">
+          ⚠️ <strong>Importante para el pago en Mercado Pago:</strong> Usa un correo y una cuenta/tarjeta de comprador distinta a la cuenta vendedora titular (<code>rea1720ale@gmail.com</code>), de lo contrario Mercado Pago deshabilita el botón Pagar por seguridad.
+        </div>
+
+        <button type="submit" class="btn-checkout" id="btnSubmitOrder">
+          Continuar a Mercado Pago →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

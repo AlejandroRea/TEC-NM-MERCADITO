@@ -1,0 +1,16 @@
+{
+  "name": "tecnm-store",
+  "version": "1.0.0",
+  "description": "TECNM STORE - Tienda Virtual Institucional con Node.js, Express, MySQL y Mercado Pago Orders API",
+  "main": "backend/server.js",
+  "scripts": {
+    "install-all": "cd backend && npm install",
+    "postinstall": "cd backend && npm install",
+    "start": "node backend/server.js",
+    "init-db": "node database/init_db.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "ISC"
+}

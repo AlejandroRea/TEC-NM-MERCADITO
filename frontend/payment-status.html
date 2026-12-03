@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estado de Pago | TECNM STORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .status-card {
+      max-width: 650px;
+      margin: 80px auto;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 1px solid var(--tecnm-border);
+      text-align: center;
+    }
+    .status-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+    .order-details-box {
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 25px 0;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .order-details-box p {
+      margin-bottom: 8px;
+    }
+    .badge-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+    .badge-pagado { background: #DCFCE7; color: #166534; }
+    .badge-pendiente { background: #FEF3C7; color: #92400E; }
+    .badge-rechazado { background: #FEE2E2; color: #991B1B; }
+  </style>
+</head>
+<body style="background: #F1F5F9;">
+
+  <div class="topbar">
+    <div class="topbar-content">
+      <div><span class="topbar-badge">TECNM</span> Confirmación de Transacción</div>
+      <div><a href="index.html" style="color: white; text-decoration: none;">← Volver a la Tienda</a></div>
+    </div>
+  </div>
+
+  <div class="status-card">
+    <div id="statusIcon" class="status-icon">⏳</div>
+    <h2 id="statusTitle" style="color: var(--tecnm-blue); font-size: 1.8rem; margin-bottom: 8px;">Consultando Estado de Pago...</h2>
+    <p id="statusDesc" style="color: var(--tecnm-text-muted);">Estamos verificando la transacción con Mercado Pago y actualizando el pedido en el servidor.</p>
+
+    <div class="order-details-box" id="orderDetailsBox" style="display: none;">
+      <p><strong>Código de Pedido:</strong> <span id="detailCode">-</span></p>
+      <p><strong>Cliente:</strong> <span id="detailClient">-</span></p>
+      <p><strong>Estado en Base de Datos:</strong> <span id="detailStatus" class="badge-status">-</span></p>
+      <p><strong>Total Validado:</strong> <span id="detailTotal" style="font-weight: bold; color: var(--tecnm-cyan);">-</span></p>
+      <div id="itemsContainer" style="margin-top: 15px; border-top: 1px solid #E2E8F0; padding-top: 10px;"></div>
+    </div>
+
+    <div id="simulationControl" style="margin-top: 20px; padding: 15px; background: #EFF6FF; border-radius: 8px; border: 1px dashed #3B82F6; display: none;">
+      <p style="font-size: 0.82rem; color: #1E40AF; margin-bottom: 10px;">
+        🧪 <strong>Modo Pruebas Académicas</strong>: Puedes simular la confirmación del Webhook para acreditar este pedido en MySQL sin un túnel de internet.
+      </p>
+      <button class="btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="simulateWebhookPayment()">
+        Simular Acreditación de Pago
+      </button>
+    </div>
+
+    <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center;">
+      <a href="index.html" class="btn-primary" style="text-decoration: none; padding: 12px 24px;">Volver al Catálogo</a>
+      <a href="admin.html" class="btn-secondary" style="text-decoration: none; padding: 12px 24px;">Ver en Panel Admin</a>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const orderCode = params.get('order') || params.get('external_reference');
+    const statusParam = params.get('status');
+
+    async function loadOrderStatus() {
+      if (!orderCode) {
+        document.getElementById('statusIcon').textContent = 'ℹ️';
+        document.getElementById('statusTitle').textContent = 'Información de Pago';
+        document.getElementById('statusDesc').textContent = 'No se proporcionó un código de pedido específico para consultar.';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/orders/${orderCode}`);
+        const json = await res.json();
+
+        if (!json.success || !json.data) {
+          document.getElementById('statusTitle').textContent = 'Pedido no localizado';
+          document.getElementById('statusDesc').textContent = 'El código de pedido no existe en la base de datos de TECNM STORE.';
+          return;
+        }
+
+        const order = json.data;
+        document.getElementById('orderDetailsBox').style.display = 'block';
+        document.getElementById('detailCode').textContent = order.codigo_pedido;
+        document.getElementById('detailClient').textContent = `${order.cliente_nombre} ${order.cliente_apellido} (${order.cliente_email})`;
+        document.getElementById('detailTotal').textContent = `$${Number(order.total).toFixed(2)} MXN`;
+
+        const badge = document.getElementById('detailStatus');
+        badge.textContent = order.estado;
+        badge.className = `badge-status badge-${order.estado}`;
+
+        if (order.estado === 'pagado') {
+          document.getElementById('statusIcon').textContent = '🎉';
+          document.getElementById('statusTitle').textContent = '¡Pago Acreditado Exitosamente!';
+          document.getElementById('statusDesc').textContent = 'Tu compra ha sido verificada y confirmada en nuestros servidores.';
+        } else if (order.estado === 'pendiente') {
+          document.getElementById('statusIcon').textContent = '⏳';
+          document.getElementById('statusTitle').textContent = 'Pago en Proceso de Acreditación';
+          document.getElementById('statusDesc').textContent = 'El pedido se encuentra registrado como pendiente hasta recibir la confirmación de Mercado Pago.';
+          document.getElementById('simulationControl').style.display = 'block';
+        } else {
+          document.getElementById('statusIcon').textContent = '⚠️';
+          document.getElementById('statusTitle').textContent = 'Transacción ' + order.estado.toUpperCase();
+          document.getElementById('statusDesc').textContent = 'El estado actual del pedido ha sido registrado en la base de datos.';
+        }
+
+        // Listar items
+        if (order.items && order.items.length > 0) {
+          const itemsHtml = order.items.map(it => `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+              <span>${it.cantidad}x ${it.producto_nombre} ${it.talla_seleccionada ? `(Talla ${it.talla_seleccionada})` : ''}</span>
+              <strong>$${Number(it.subtotal).toFixed(2)} MXN</strong>
+            </div>
+          `).join('');
+          document.getElementById('itemsContainer').innerHTML = `
+            <div style="font-weight: 700; color: #1B396A; margin-bottom: 8px;">Artículos Comprados:</div>
+            ${itemsHtml}
+          `;
+        }
+      } catch (err) {
+        console.error('Error al consultar estado:', err);
+      }
+    }
+
+    async function simulateWebhookPayment() {
+      try {
+        const res = await fetch('/api/webhook/simulate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderCode })
+        });
+        const result = await res.json();
+        if (result.success) {
+          alert('¡Simulación completada! Estado del pedido actualizado a pagado.');
+          loadOrderStatus();
+        } else {
+          alert('Error: ' + result.message);
+        }
+      } catch (err) {
+        alert('Error ejecutando simulación: ' + err.message);
+      }
+    }
+
+    loadOrderStatus();
+  </script>
+</body>
+</html>

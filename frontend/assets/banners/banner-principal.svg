@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 450" width="1400" height="450">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1B396A"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1400" height="450" fill="url(#heroGrad)"/>
+  <rect width="1400" height="450" fill="url(#glow)"/>
+
+  <!-- Patrones geométricos tecnológicos de fondo -->
+  <g opacity="0.08" stroke="#FFFFFF" stroke-width="2">
+    <circle cx="1150" cy="225" r="280" fill="none"/>
+    <circle cx="1150" cy="225" r="220" fill="none" stroke-dasharray="16 10"/>
+    <circle cx="1150" cy="225" r="160" fill="none"/>
+    <line x1="800" y1="50" x2="1350" y2="400"/>
+    <line x1="950" y1="30" x2="1400" y2="350"/>
+  </g>
+
+  <!-- Contenido Textual Izquierdo -->
+  <g transform="translate(100, 110)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="280" height="34" rx="17" fill="rgba(56, 189, 248, 0.2)" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="20" y="22" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="bold" fill="#38BDF8" letter-spacing="1.5">★ COLECCIÓN OFICIAL 2026</text>
+
+    <!-- Título Principal -->
+    <text x="0" y="85" font-family="'Segoe UI', 'Montserrat', sans-serif" font-size="46" font-weight="900" fill="#FFFFFF">PORTA EL ORGULLO</text>
+    <text x="0" y="140" font-family="'Segoe UI', 'Montserrat', sans-serif" font-size="46" font-weight="900" fill="#38BDF8">TECNOLÓGICO NACIONAL</text>
+
+    <!-- Descripción -->
+    <text x="0" y="185" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" fill="#E2E8F0">Sudaderas, playeras térmicas, mochilas inteligentes y accesorios</text>
+    <text x="0" y="210" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" fill="#E2E8F0">diseñados especialmente con la identidad de las 5 ingenierías.</text>
+
+    <!-- Call to action pill -->
+    <g transform="translate(0, 240)">
+      <rect x="0" y="0" width="220" height="48" rx="24" fill="#0284C7"/>
+      <text x="110" y="30" font-family="'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">VER CATÁLOGO ↓</text>
+    </g>
+
+    <!-- Badge Promocional de Precio de Pruebas -->
+    <g transform="translate(245, 240)">
+      <rect x="0" y="0" width="230" height="48" rx="24" fill="rgba(255,255,255,0.12)" stroke="#38BDF8" stroke-width="1.5"/>
+      <text x="115" y="30" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="bold" fill="#38BDF8" text-anchor="middle">PRECIO FIJO: $1.00 MXN</text>
+    </g>
+  </g>
+
+  <!-- Composición Gráfica Derecha (Mockups superpuestos) -->
+  <g transform="translate(1050, 225)">
+    <!-- Silueta Hoodie -->
+    <circle cx="0" cy="0" r="160" fill="rgba(2, 132, 199, 0.25)" stroke="#38BDF8" stroke-width="3"/>
+    <text x="0" y="-30" font-family="'Segoe UI', Roboto, sans-serif" font-size="64" text-anchor="middle">👕</text>
+    <text x="0" y="45" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="900" fill="#FFFFFF" text-anchor="middle">EDICIÓN INSTITUCIONAL</text>
+    <text x="0" y="70" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="bold" fill="#38BDF8" text-anchor="middle">5 CARRERAS • 30 PRODUCTOS</text>
+  </g>
+</svg>
